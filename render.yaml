@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: census-chatbot-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Render injects PORT automatically; the Dockerfile CMD uses it
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false          # set manually in Render dashboard
+      - key: DATABASE_URL
+        sync: false          # set manually in Render dashboard
+      - key: PYTHONPATH
+        value: /app
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: OPENAI_MODEL
+        value: gpt-4o
+      - key: MAX_TOKENS
+        value: "4096"
+      - key: TEMPERATURE
+        value: "0.1"
+      - key: MAX_CODE_RETRIES
+        value: "3"
+      - key: CODE_EXEC_TIMEOUT
+        value: "30"
+      - key: SHORT_TERM_WINDOW
+        value: "20"
+      - key: LONG_TERM_TOP_K
+        value: "3"
+      - key: RAG_TOP_K
+        value: "10"

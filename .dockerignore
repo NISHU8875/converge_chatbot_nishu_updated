@@ -1,0 +1,14 @@
+.env
+__pycache__
+*.pyc
+*.pyo
+.git
+.pytest_cache
+artifacts/
+working_memory/
+*.db
+pgdata/
+.DS_Store
+tests/
+venv
+venv/

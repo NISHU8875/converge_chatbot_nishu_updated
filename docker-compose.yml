@@ -1,0 +1,39 @@
+version: "3.9"
+
+# Database: hosted on Render PostgreSQL (pgvector enabled)
+# No local db service needed — set DATABASE_URL in .env
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CENSUS_DATA_DIR: /app/data/census
+      ARTIFACTS_DIR: /app/artifacts
+      WORKING_MEMORY_DIR: /app/working_memory
+      TEMPLATES_DIR: /app/artifact_templates
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts
+      - ./working_memory:/app/working_memory
+      - ./artifact_templates:/app/artifact_templates:ro
+    ports:
+      - "8000:8000"
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      BACKEND_URL: http://app:8000
+    env_file: .env
+    ports:
+      - "8501:8501"
+    command: streamlit run frontend/streamlit_app.py --server.port 8501 --server.address 0.0.0.0

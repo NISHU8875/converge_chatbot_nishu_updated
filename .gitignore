@@ -1,0 +1,21 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+artifacts/
+working_memory/
+*.db
+pgdata/
+.DS_Store
+venv
+venv/
+
+# Streamlit secrets (contains real keys — never commit)
+.streamlit/secrets.toml
